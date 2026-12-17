@@ -1,0 +1,19 @@
+{{ block title }}The puzzle task{{ endblock }}
+{{ block content }}
+<p>In this task you translate letters into numbers using a key, for example:</p>
+<table class="table table-bordered text-center" style="width:auto">
+  <tr><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+  <tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+</table>
+<p>With this key, the word <b>CAB</b> is answered <b>321</b>, and <b>BED</b> is <b>254</b>.</p>
+<ul>
+  <li>You first play a <b>{{ practice_seconds }}-second practice round</b>. No money is involved.</li>
+  <li>Then come <b>{{ paid_rounds }} paid rounds</b>, each lasting <b>{{ round_seconds }} seconds</b>.</li>
+  <li>You can solve at most <b>{{ per_round }} puzzles per round</b>. If you answer incorrectly,
+      you can try again.</li>
+  <li>If you finish early, please wait until the next round begins.</li>
+  <li>For every new round, <b>a new key</b> appears.</li>
+  <li>Your balance is shown at the start and at the end of each round.</li>
+</ul>
+{{ next_button }}
+{{ endblock }}

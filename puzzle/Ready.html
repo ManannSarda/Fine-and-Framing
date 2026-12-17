@@ -1,0 +1,16 @@
+{{ block title }}
+{{ if practice }}Practice round{{ else }}Paid round {{ paid_round }} of {{ paid_rounds }}{{ endif }}
+{{ endblock }}
+{{ block content }}
+{{ if practice }}
+<p>This is a <b>{{ seconds }}-second practice round</b>. No payments are involved.
+A new key will be shown at the start of every paid round.</p>
+{{ else }}
+{{ if first_paid }}
+<div class="alert alert-info">The practice round is over. The paid rounds begin now.</div>
+{{ endif }}
+<p>Your balance at the start of this round: <b>{{ balance }} ECUs</b>.</p>
+<p>This round lasts <b>{{ seconds }} seconds</b>. The timer starts as soon as you click the button.</p>
+{{ endif }}
+<button class="btn btn-primary">Start</button>
+{{ endblock }}

@@ -1,0 +1,16 @@
+{{ block title }}How you are paid for the puzzles{{ endblock }}
+{{ block content }}
+{{ if gain }}
+<p>You begin the puzzle task with a balance of <b>{{ start }} ECUs</b>.</p>
+<p>For every puzzle you solve successfully you <b>earn 1 ECU</b>. A maximum of
+{{ per_round }} ECUs can be added to your balance in each round.</p>
+<p>For example, if you correctly solve 8 puzzles during a round, you earn 8 ECUs.</p>
+{{ else }}
+<p>You begin the puzzle task with a balance of <b>{{ start }} ECUs</b>.</p>
+<p>Each round has {{ per_round }} puzzles. For every puzzle that you <b>cannot</b> solve,
+<b>1 ECU is subtracted</b> from your balance.</p>
+<p>For example, if you solve only 6 puzzles correctly, 4 ECUs are deducted.</p>
+{{ endif }}
+<p>You can see your balance at the end of each round.</p>
+{{ next_button }}
+{{ endblock }}

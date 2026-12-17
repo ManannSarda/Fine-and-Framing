@@ -1,0 +1,74 @@
+{{ block title }}
+{{ if practice }}Practice round{{ else }}Paid round {{ paid_round }} of {{ paid_rounds }}{{ endif }}
+{{ endblock }}
+
+{{ block content }}
+{{ if not practice }}
+<p class="text-muted">Balance at the start of this round: <b>{{ balance }} ECUs</b></p>
+{{ endif }}
+
+<p><b>Key for this round</b></p>
+<table class="table table-bordered text-center" style="width:auto">
+  <tr>{{ for k in key_items }}<th>{{ k.letter }}</th>{{ endfor }}</tr>
+  <tr>{{ for k in key_items }}<td>{{ k.digit }}</td>{{ endfor }}</tr>
+</table>
+
+<div id="work" style="display:none">
+  <p class="text-muted">Puzzle <span id="idx">1</span> of {{ total }}</p>
+  <p style="font-size:48px; letter-spacing:8px; margin:8px 0"><b id="word">&nbsp;</b></p>
+  <div class="input-group" style="max-width:360px">
+    <input id="answer" type="text" inputmode="numeric" autocomplete="off"
+           class="form-control form-control-lg" placeholder="Type the numbers">
+    <button type="button" id="send" class="btn btn-primary">Submit</button>
+  </div>
+  <p id="feedback" style="min-height:1.6em; margin-top:8px"></p>
+</div>
+
+<div id="done" class="alert alert-success" style="display:none">
+  You have solved all {{ total }} puzzles. Please wait until the round ends.
+</div>
+<div id="over" class="alert alert-warning" style="display:none">Time is up.</div>
+
+<script>
+  const box = document.getElementById('answer');
+  const feedback = document.getElementById('feedback');
+
+  function show(msg) {
+    document.getElementById('work').style.display = msg.finished ? 'none' : 'block';
+    document.getElementById('done').style.display = msg.finished ? 'block' : 'none';
+    if (!msg.finished) {
+      document.getElementById('word').textContent = msg.word;
+      document.getElementById('idx').textContent = msg.index;
+      box.value = '';
+      box.focus();
+    }
+  }
+
+  function submitAnswer() {
+    const value = box.value.trim();
+    if (value === '') return;
+    liveSend({type: 'answer', answer: value});
+  }
+
+  function liveRecv(msg) {
+    if (msg.type === 'state') {
+      show(msg);
+      if (msg.correct) feedback.textContent = '';
+    } else if (msg.type === 'wrong') {
+      feedback.textContent = 'Incorrect. Please try again.';
+      box.select();
+    } else if (msg.type === 'timeup') {
+      document.getElementById('work').style.display = 'none';
+      document.getElementById('over').style.display = 'block';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('send').addEventListener('click', submitAnswer);
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); submitAnswer(); }   // Enter must not submit the page
+    });
+    liveSend({type: 'start'});
+  });
+</script>
+{{ endblock }}

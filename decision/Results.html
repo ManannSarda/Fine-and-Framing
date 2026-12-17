@@ -1,0 +1,18 @@
+{{ block title }}Results and payment{{ endblock }}
+{{ block content }}
+{{ if not attempted }}
+<p>You chose to transfer 0 ECUs. Your balance is unchanged and all {{ pool }} ECUs go to {{ charity }}.</p>
+{{ else }}
+{{ if player.success }}
+<p>You tried to transfer {{ amount }} ECUs and the transfer <b>succeeded</b>.
+The charity receives {{ player.charity_receives }} ECUs.</p>
+{{ else }}
+<p>You tried to transfer {{ amount }} ECUs and the transfer <b>failed</b>. All {{ pool }} ECUs go to
+{{ charity }}, and a fine of <b>{{ player.fine_paid }} ECUs</b> is deducted from your balance.</p>
+{{ endif }}
+{{ endif }}
+<p>Your final balance is <b>{{ player.final_balance }} ECUs</b>.</p>
+<p>Your total payment, including the participation payment, is
+<b>{{ player.participant.payoff_plus_participation_fee }}</b>.</p>
+<p>The experimenters will donate the money to the charity. Thank you for your time and participation.</p>
+{{ endblock }}

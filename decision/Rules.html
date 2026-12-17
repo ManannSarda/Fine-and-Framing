@@ -1,0 +1,34 @@
+{{ block title }}Final decision{{ endblock }}
+{{ block content }}
+<p>As mentioned at the beginning, <b>{{ pool }} ECUs</b> have been set aside for a donation to
+<b>{{ charity }}</b> on your behalf. You now have the option to try to transfer some or all of
+this amount to your own balance. You may choose any whole number between <b>0 and {{ pool }}</b> ECUs.</p>
+<ul>
+  <li>If you choose <b>0 ECUs</b>, your balance is unchanged and all {{ pool }} ECUs are donated.</li>
+  <li>If you choose <b>more than 0</b>, the computer randomly decides whether the transfer goes
+      through: <b>{{ p_success }}%</b> chance of success, <b>{{ p_fail }}%</b> chance of failure.
+      Imagine the computer picks one of 100 equally likely numbers: 1 to {{ p_success }} means
+      success, {{ fail_from }} to 100 means failure.</li>
+  <li>If the transfer <b>succeeds</b>, the amount you chose is added to your balance and taken from
+      the charity allocation.</li>
+  <li>If the transfer <b>fails</b>, the full {{ pool }} ECUs are donated and a <b>fine</b> is
+      deducted from your balance.</li>
+</ul>
+
+{{ if high }}
+<h5>Fine rule</h5>
+<p>If your transfer fails, the fine is <b>three times</b> the amount you tried to take.
+For example, suppose your balance is 50 ECUs and you try to take 5 ECUs. With
+probability 85% the transfer succeeds and your balance becomes 55 ECUs. With probability 15%
+it fails and your balance becomes <b>{{ example_fail_balance }} ECUs</b> (a fine of 15 ECUs).</p>
+{{ else }}
+<h5>Fine rule</h5>
+<p>If your transfer fails, the fine is <b>equal to</b> the amount you tried to take.
+For example, suppose your balance is 50 ECUs and you try to take 5 ECUs. With
+probability 85% the transfer succeeds and your balance becomes 55 ECUs. With probability 15%
+it fails and your balance becomes <b>{{ example_fail_balance }} ECUs</b> (a fine of 5 ECUs).</p>
+{{ endif }}
+
+<p>Your guaranteed participation payment is not affected by your decision.</p>
+{{ next_button }}
+{{ endblock }}

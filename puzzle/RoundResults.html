@@ -1,0 +1,18 @@
+{{ block title }}
+{{ if practice }}Practice round finished{{ else }}End of paid round {{ paid_round }} of {{ paid_rounds }}{{ endif }}
+{{ endblock }}
+{{ block content }}
+<p>You solved <b>{{ solved }}</b> of {{ total }} puzzles.</p>
+{{ if practice }}
+<p>No payments were involved in the practice round. The paid rounds come next.</p>
+{{ else }}
+{{ if gain }}
+<p>You earned <b>{{ abs_delta }} ECUs</b> this round.</p>
+{{ else }}
+<p>{{ unsolved }} puzzles were unsolved, so <b>{{ abs_delta }} ECUs</b> were deducted.</p>
+{{ endif }}
+<p>Balance at the start of the round: {{ balance_start }} ECUs<br>
+Balance at the end of the round: <b>{{ balance_end }} ECUs</b></p>
+{{ endif }}
+{{ next_button }}
+{{ endblock }}
