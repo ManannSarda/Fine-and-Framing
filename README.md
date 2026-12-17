@@ -4,7 +4,7 @@
 
 ## Run it
     pip install otree
-    cd fine_and_framing
+## open a terminal inside the project folder (the one containing settings.py)
     otree devserver          # then open http://localhost:8000 and click the session
     otree test fine_and_framing  # runs bots through every page
 
